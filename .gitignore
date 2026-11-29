@@ -24,12 +24,13 @@ dist-ssr
 *.sw?
 .env
 
-# Next.js
-.next/
-out/
-next-env.d.ts
-
-tsconfig.tsbuildinfo
+# Astro / Cloudflare
+.astro/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env.*
+!.env.example
 
 # AI Tool Cache and Local Settings
 .serena/cache/
