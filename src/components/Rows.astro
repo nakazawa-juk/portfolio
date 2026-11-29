@@ -1,0 +1,21 @@
+---
+/** 見出しと説明が横に並ぶ一覧（パネル入り） */
+interface Props {
+  items: { title: string; body: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="panel">
+  <ul class="rows">
+    {
+      items.map(({ title, body }) => (
+        <li>
+          <div class="row-title">{title}</div>
+          <div>{body}</div>
+        </li>
+      ))
+    }
+  </ul>
+</div>

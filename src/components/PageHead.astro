@@ -1,0 +1,15 @@
+---
+/** 下層ページの最初の見出し。説明文は slot に入れる */
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="page-head">
+  <div class="inner">
+    <h1>{title}</h1>
+    {Astro.slots.has('default') && <p><slot /></p>}
+  </div>
+</div>

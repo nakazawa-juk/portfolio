@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import { contactEmail } from '../../data/site';
+---
+
+<Layout
+  title="お問い合わせ | 中澤 樹希也"
+  description="お問い合わせを送信できませんでした。"
+  noindex
+>
+  <PageHead title="お問い合わせ">送信できませんでした。お手数ですが、<a href="/contact">お問い合わせ</a>からもう一度お送りいただくか、{contactEmail} へメールでご連絡ください。</PageHead>
+</Layout>

@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import Rows from '../components/Rows.astro';
+import Cta from '../components/Cta.astro';
+import { works, industries } from '../data/site';
+---
+
+<Layout
+  title="実績 | 中澤 樹希也"
+  description="手がけた仕事。士業・金融・ITインフラ・食品・ECで、業務のシステムを手がけてきました。"
+>
+  <PageHead title="実績">手がけた仕事</PageHead>
+
+  <Section title="手がけた仕事">
+    <Rows items={works} />
+  </Section>
+
+  <Section title="関わった業界">
+    <div class="panel panel-pad">{industries}</div>
+  </Section>
+
+  <Cta />
+</Layout>

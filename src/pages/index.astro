@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import Rows from '../components/Rows.astro';
+import Steps from '../components/Steps.astro';
+import Cta from '../components/Cta.astro';
+import { services, works, industries } from '../data/site';
+---
+
+<Layout
+  title="中澤 樹希也 | AI導入パートナー"
+  description="残すのは、あなたにしかできない仕事。AI導入パートナー 中澤 樹希也のサイトです。初回相談は無料です（60分目安）。"
+>
+  <section class="hero">
+    <div class="inner">
+      <p class="hero-role">AI導入パートナー</p>
+      <h1 class="hero-copy">残すのは、<br />あなたにしかできない仕事。</h1>
+      <a class="btn hero-btn" href="/contact">初回相談（無料）</a>
+    </div>
+  </section>
+
+  <Section title="できること">
+    <Rows items={services} />
+    <p class="more"><a href="/service">サービスと料金 →</a></p>
+  </Section>
+
+  <Section title="選ばれる理由">
+    <ol class="cards">
+      <li><div class="card-no">01</div><h3 class="card-title">相談から開発・運用まで、一人で。</h3><p>話を聞いた本人が、そのままつくり、動かし続けます。間で話が食い違うことがありません。</p></li>
+      <li><div class="card-no">02</div><h3 class="card-title">業界を問わない開発経験。</h3><p>士業・金融・ITインフラ・食品・ECで、業務のシステムを手がけてきました。</p></li>
+      <li><div class="card-no">03</div><h3 class="card-title">AIを、実際の業務に。</h3><p>稼働中の業務システムに、AIを組み込んできました。</p></li>
+    </ol>
+  </Section>
+
+  <Section title="実績">
+    <Rows items={works.slice(0, 3)} />
+    <p class="section-note">関わった業界　{industries}</p>
+    <p class="more"><a href="/works">手がけた仕事 →</a></p>
+  </Section>
+
+  <Section title="大切にしていること">
+    <ul class="values">
+      <li>前例より、納得。</li>
+      <li>正しさより、理解。</li>
+      <li>維持より、更新。</li>
+    </ul>
+    <p class="more"><a href="/about">考え方と経歴 →</a></p>
+  </Section>
+
+  <Section title="進め方">
+    <Steps />
+  </Section>
+
+  <Cta />
+</Layout>

@@ -1,0 +1,13 @@
+# Cloudflare Pages の設定（サイト本体 + functions/ の Pages Functions）
+name = "portfolio"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-11-01"
+
+# お問い合わせの通知は送信用 Worker（workers/mailer）に任せる
+[[services]]
+binding = "MAILER"
+service = "portfolio-mailer"
+
+# TURNSTILE_SECRET_KEY は秘密の値なのでここに書かない。
+# 本番: Pages の管理画面で Secret として登録する。
+# ローカル: .dev.vars に書く（README 参照）。

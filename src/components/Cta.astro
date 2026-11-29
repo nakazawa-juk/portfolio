@@ -1,0 +1,21 @@
+---
+/** 相談の入口。short のときは「初回相談は無料です」の1行だけ出す */
+interface Props {
+  short?: boolean;
+}
+
+const { short = false } = Astro.props;
+---
+
+<section class="cta">
+  <div class="inner">
+    {
+      short ? (
+        <p>初回相談は無料です（60分目安）。</p>
+      ) : (
+        <p>小さなご相談でも、お気軽にどうぞ。<br />初回相談は無料です（60分目安）。</p>
+      )
+    }
+    <a class="btn" href="/contact">お問い合わせ</a>
+  </div>
+</section>

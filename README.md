@@ -1,127 +1,103 @@
-# 🚀 Jukiya Nakazawa - Portfolio Website
+# jukiya-nakazawa.com
 
-> **フリーランスエンジニアとして、あなたのビジネスを次のレベルへ**
+中澤 樹希也（AI導入パートナー）の事業サイト。Astro で静的な HTML/CSS を書き出し、Cloudflare Pages で公開する。お問い合わせフォームの受け口は Pages Functions、通知メールは送信用 Worker（Cloudflare Email Service）で送る。
 
-[![Website](https://img.shields.io/badge/Website-jukiya--nakazawa.com-orange?style=for-the-badge&logo=vercel)](https://jukiya-nakazawa.com)
-[![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge)]()
-[![Responsive](https://img.shields.io/badge/Design-Responsive-blue?style=for-the-badge)]()
-
----
-
-## 👋 About This Portfolio
-
-**中澤樹希也（なかざわ じゅきや）** のポートフォリオサイトへようこそ。  
-フルスタック開発から最新技術の活用まで、お客様のビジネス課題を技術で解決します。
-
-### 🌟 なぜ私を選ぶのか？
+## 構成
 
 ```
-💡 「IT技術で社会に貢献し、世の中に笑顔を増やしたい」
+.
+├── astro.config.mjs        Astro の設定
+├── wrangler.toml           Pages の設定（Service binding MAILER）
+├── public/
+│   ├── _redirects          /card → / の一時転送（307、名刺 QR の行き先）
+│   ├── favicon-32.png      ブラウザのタブ用（32px）
+│   ├── icon-192.png / icon-512.png  site.webmanifest のアイコン
+│   ├── robots.txt          全部許可 + Sitemap の場所
+│   └── site.webmanifest
+├── src/
+│   ├── styles/global.css   スタイル1枚。色・文字・余白は :root の変数
+│   ├── layouts/Layout.astro  共通の外枠（head・ヘッダー・フッター・Web Analytics）
+│   ├── components/         Header / Footer / Cta（相談の入口）/ Section（見出し付きセクション）
+│   │                       / PageHead（下層ページの見出し）/ Rows（一覧）/ Steps（進め方）
+│   ├── data/site.ts        複数ページで使う文言（できること・実績など）
+│   └── pages/              / ・/service ・/about ・/works ・/contact（+ thanks / error）・/privacy
+│                           ・sitemap.xml.ts（公開6ページの sitemap）
+├── functions/api/contact.ts  POST /api/contact（入力検証 → Turnstile 検証 → MAILER へ）
+└── workers/mailer/         送信用 Worker（send_email binding EMAIL で contact@ に送る）
+    ├── wrangler.toml
+    └── src/index.ts
 ```
 
-- **🎯 ビジネス理解**: 技術だけでなく、お客様のビジネス目標を深く理解
-- **🚀 高速開発**: 生成AIを活用した迅速なプロトタイピングと開発
-- **🛡️ 信頼性**: 細部への配慮と丁寧な実装で、安定したシステムを構築
+お問い合わせの流れ:
 
----
+1. `/contact` のフォームが `/api/contact` に通常の POST をする（JS なしでも送れる。ただし Turnstile のウィジェットは JS で動く）
+2. Pages Functions が入力を検証し、Turnstile のトークンを検証する（確認結果のホスト名が許可先かも見る。下の「Turnstile のホスト名」参照）
+3. Service binding `MAILER` で送信用 Worker を呼ぶ
+4. 送信用 Worker が `noreply@mail.jukiya-nakazawa.com` から `contact@jukiya-nakazawa.com` に通知を送る（reply-to は相談者のアドレス）
+5. 成功なら `/contact/thanks`、失敗なら `/contact/error` に移る
 
-## 💼 提供できるサービス
+## ローカルでの起動
 
-### 🛒 **ECサイト・オンラインストア開発**
+Node.js 22.23.4 以上が要る（Astro 7 の要件）。`.node-version` と package.json の `volta` で 22.23.5 に固定している。
 
-- モバイルファースト設計
-- 決済システム連携（Stripe, Pay.JP対応）
-- 在庫管理・顧客管理機能
-- レスポンシブデザイン
-
-### 📊 **業務自動化システム**
-
-- 営業プロセス自動化
-- 顧客管理システム（CRM）
-- データ分析ダッシュボード
-- API連携・外部サービス統合
-
-### 📱 **Webアプリケーション開発**
-
-- SPA（Single Page Application）
-- PWA（Progressive Web App）
-- リアルタイム機能
-- クラウドインフラ構築
-
-### 🎨 **UI/UXデザイン改善**
-
-- ユーザビリティ向上
-- モダンなデザイン実装
-- アクセシビリティ対応
-- パフォーマンス最適化
-
----
-
-## 🛠️ 技術スタック
-
-### **フロントエンド**
-
-![Next.js](https://img.shields.io/badge/Next.js-black?style=flat-square&logo=next.js)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
-![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?style=flat-square&logo=vue.js&logoColor=white)
-
-### **バックエンド**
-
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=flat-square&logo=graphql&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
-
-### **クラウド・インフラ**
-
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazon-aws&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-
-### **データベース**
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-
----
-
-## 🎯 実績紹介
-
-### 🍰 **宅配食品ECサイト**
-
-```
-自社製造スイーツのモバイル向けECプラットフォーム
-✅ 包括的なEC機能（決済・配送・顧客管理）
-✅ セキュアな決済システム
-✅ レスポンシブデザイン
+```sh
+npm install
+npm run dev        # http://localhost:4321 で画面の確認
+npm run build      # dist/ に書き出し
+npm run preview    # 書き出したものを確認
+npm run check      # 型チェック（Astro・Pages Functions・送信用 Worker）
 ```
 
-### 📈 **営業業務自動化SaaS**
+フォームの受け口まで動かす場合は、ターミナルを2つ使う:
 
-```
-税理士マッチング事業の営業プロセス完全自動化
-✅ GraphQL活用のモダンアーキテクチャ
-✅ 顧客管理から紹介マッチングまで包括対応
-✅ スクラム開発によるビジネス現場連携
+```sh
+npm run mailer:dev   # 送信用 Worker（メールは実際には送られず、ローカルに書き出される）
+npm run build && npm run pages:dev   # Pages + Functions（MAILER に上の Worker をつなぐ）
 ```
 
-### 💰 **家計管理アプリ**
+## 環境変数
 
-```
-複数人共有可能な家計管理Webアプリケーション
-✅ 企画〜リリースまで全工程を単独で担当
-✅ AWS活用の堅牢なインフラ設計
-✅ CI/CD自動化実装
-```
+| 名前 | 使う場所 | 内容 |
+| --- | --- | --- |
+| `PUBLIC_CF_ANALYTICS_TOKEN` | ビルド時（Astro） | Web Analytics のトークン。無いときは計測タグを出さない |
+| `PUBLIC_TURNSTILE_SITE_KEY` | ビルド時（Astro） | Turnstile のサイトキー。無いときはウィジェットを出さない（その場合フォームは必ず失敗する） |
+| `TURNSTILE_SECRET_KEY` | Pages Functions（実行時、Secret） | Turnstile の秘密鍵 |
+| `TURNSTILE_EXTRA_HOSTNAMES` | Pages Functions（実行時、任意） | Turnstile のホスト名の許可先に足すもの（カンマ区切り）。ふだんは要らない |
 
----
+- ビルド時の値は、ローカルでは `.env` に、本番では Pages の「ビルドの環境変数」に入れる
+- `TURNSTILE_SECRET_KEY` は、ローカルでは `.dev.vars` に、本番では Pages の Secret に入れる
+- ローカルでは Turnstile のテスト用キーが使える（サイトキー `1x00000000000000000000AA`、秘密鍵 `1x0000000000000000000000000000000AA`）。ただし検証は Cloudflare のサーバーに問い合わせる
 
-## こんな課題に対応できます
+`.env` / `.dev.vars` はコミットしない（.gitignore 済み）。
 
-- 💻 「既存のWebサイトが古くて使いにくい」
-- 📱 「スマホ対応ができていない」
-- ⚡「業務効率化のためのシステムが欲しい」
-- 🛒 「オンライン販売を始めたい」
-- 📊 「データを活用した意思決定をしたい」
+### Turnstile のホスト名
+
+Turnstile の確認結果に入っているホスト名（ウィジェットを表示したページのホスト）が、次のどれかでなければ失敗にする。
+
+- `jukiya-nakazawa.com`、`www.jukiya-nakazawa.com`（本番）
+- `*.pages.dev`（Pages のプレビュー）
+- `localhost`、`127.0.0.1`（ローカル）
+- `TURNSTILE_EXTRA_HOSTNAMES` に書いたもの
+
+テスト用の秘密鍵では、確認結果のホスト名が実際のページと違う値で返ることがある。ローカルでそれが原因で失敗したら、ログ（`turnstile hostname not allowed`）に出た値を `.dev.vars` の `TURNSTILE_EXTRA_HOSTNAMES` に足す。
+
+## Cloudflare 側で後でやる設定
+
+1. **Pages プロジェクト**
+   - このリポジトリをつないで Pages プロジェクト `portfolio` を作る（名前は `wrangler.toml` の `name` と合わせる）
+   - ビルドコマンド `npm run build`、出力先 `dist`。Node のバージョンは `.node-version` から読まれる
+   - ビルドの環境変数に `PUBLIC_CF_ANALYTICS_TOKEN` と `PUBLIC_TURNSTILE_SITE_KEY`、Secret に `TURNSTILE_SECRET_KEY` を入れる
+   - 先に送信用 Worker を `npx wrangler deploy -c workers/mailer/wrangler.toml` で公開しておく（Service binding の行き先 `portfolio-mailer`）
+   - 準備ができたらカスタムドメイン `jukiya-nakazawa.com` を Pages に向ける（それまでは Vercel のまま）
+2. **Turnstile**
+   - ウィジェットを作り、ホスト名に `jukiya-nakazawa.com`（と確認用の `*.pages.dev`）を入れる
+   - サイトキーと秘密鍵を上の環境変数に入れる
+3. **Email Sending のサブドメイン登録**
+   - Email Service の Email Sending に `mail.jukiya-nakazawa.com` を登録する
+   - 追加される DNS（cf-bounce の MX・SPF・DKIM、DMARC が無ければ DMARC）を入れる。ドメイン本体の MX（Google）と SPF には触れない
+   - Email Routing は有効にしない（本体の MX が替わり、Google でメールを受けられなくなる）
+4. **contact@ を確認済み宛先に登録**
+   - 無料プランでは確認済みの宛先にしか送れないので、`contact@jukiya-nakazawa.com` を宛先アドレスとして登録し、届いた確認メールで確認する
+5. **Web Analytics**
+   - サイト `jukiya-nakazawa.com` を追加してトークンを取り、`PUBLIC_CF_ANALYTICS_TOKEN` に入れて再ビルドする
+   - Pages 側の自動挿入（ワンクリックの Web Analytics）も有効にすると、タグが二重になるのでどちらか一方にする
