@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Section from '../../components/Section.astro';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+
+<Layout
+  title="お問い合わせ | 中澤 樹希也"
+  description="小さなご相談でも、お気軽にどうぞ。初回相談は無料です（60分目安）。2日以内にご返信します。"
+>
+  {
+    turnstileSiteKey && (
+      <script
+        slot="head"
+        is:inline
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+      />
+    )
+  }
+
+  <PageHead title="お問い合わせ">小さなご相談でも、お気軽にどうぞ。<br />初回相談は無料です（60分目安）。</PageHead>
+
+  <Section>
+    <form class="panel form" action="/api/contact" method="post">
+      <label><span>お名前<span class="req">必須</span></span><input type="text" name="name" maxlength="100" autocomplete="name" required /></label>
+      <label><span>会社名<span class="opt">任意</span></span><input type="text" name="company" maxlength="100" autocomplete="organization" /></label>
+      <label><span>メールアドレス<span class="req">必須</span></span><input type="email" name="email" maxlength="254" autocomplete="email" required /></label>
+      <label><span>ご相談内容<span class="req">必須</span></span><textarea name="message" rows="8" maxlength="5000" required></textarea></label>
+      <p class="form-note">送信いただいた情報の扱いは、<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p>
+      {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
+      <button class="btn" type="submit">送信する</button>
+      <p class="form-note">2日以内にご返信します。</p>
+    </form>
+  </Section>
+</Layout>

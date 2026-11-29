@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import Rows from '../components/Rows.astro';
+import Steps from '../components/Steps.astro';
+import Cta from '../components/Cta.astro';
+import { services } from '../data/site';
+---
+
+<Layout
+  title="できること | 中澤 樹希也"
+  description="サービスと料金。手作業を減らす、仕事を仕組みにする、ちょうどいい道具をつくる、AIを根づかせる、ITの相談役。ご依頼の形はスポット相談・月額顧問・プロジェクトです。"
+>
+  <PageHead title="できること">サービスと料金</PageHead>
+
+  <Section title="できること">
+    <Rows items={services} />
+  </Section>
+
+  <Section title="ご依頼の形（税抜）">
+    <div class="panel">
+      <ul class="rows">
+        <li><div class="row-title">スポット相談</div><div><div class="row-price">1時間 1万円</div></div></li>
+        <li><div class="row-title">月額顧問</div><div><div class="row-price">月5万円〜</div><div class="row-note">月10時間ほど</div></div></li>
+        <li>
+          <div class="row-title">プロジェクト</div>
+          <div>
+            <div class="row-price">内容に応じてお見積もり</div>
+            <ul class="examples">
+              <li><span>業務の自動化</span><span>10万円〜</span></li>
+              <li><span>社内ツール</span><span>30万円〜</span></li>
+              <li><span>業務システム・ECサイト</span><span>100万円〜</span></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <p class="section-note">金額は、つくる範囲・期間・関わり方で決まります。</p>
+  </Section>
+
+  <Section title="進め方">
+    <Steps />
+  </Section>
+
+  <Cta short />
+</Layout>

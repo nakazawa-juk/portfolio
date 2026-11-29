@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import Rows from '../components/Rows.astro';
+import Cta from '../components/Cta.astro';
+import { contactEmail } from '../data/site';
+
+const values = [
+  { title: '前例より、納得。', body: '慣習や「いつもこうだから」ではなく、理由に納得できるかで決めます。' },
+  { title: '正しさより、理解。', body: '正解を示す前に、相手が何を大切にしているかを知ることから始めます。' },
+  { title: '維持より、更新。', body: 'うまくいっている今のやり方にも留まらず、より良い形へ変え続けます。' },
+];
+
+const operator = [
+  { title: '運営者', body: '中澤 樹希也' },
+  { title: '拠点', body: '愛知県' },
+  { title: '連絡先', body: contactEmail },
+  { title: 'インボイス制度', body: '登録済み' },
+];
+---
+
+<Layout
+  title="私について | 中澤 樹希也"
+  description="考え方と経歴。前例より、納得。正しさより、理解。維持より、更新。AI導入パートナー / エンジニア 中澤 樹希也のプロフィールと運営者情報です。"
+>
+  <PageHead title="私について">考え方と経歴</PageHead>
+
+  <Section title="大切にしていること">
+    <Rows items={values} />
+  </Section>
+
+  <Section title="ビジョン">
+    <div class="panel vision">
+      <p class="vision-copy">一人ひとりの豊かさを、ともに実現する。</p>
+      <p>豊かさのかたちは、人によって違います。相手にとっての豊かさを理解し、その実現まで並んで歩みます。</p>
+    </div>
+  </Section>
+
+  <Section title="プロフィール">
+    <div class="panel profile">
+      <div class="profile-photo">写真</div>
+      <div>
+        <p class="profile-name">中澤 樹希也</p>
+        <p class="profile-role">AI導入パートナー / エンジニア</p>
+        <p class="placeholder">（プロフィールの文章は本人が書く）</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="運営者情報">
+    <Rows items={operator} />
+  </Section>
+
+  <Cta />
+</Layout>
