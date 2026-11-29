@@ -120,6 +120,8 @@ ul, ol { list-style: none; }
 .hero { padding: var(--hero-pad-top) 0 var(--hero-pad-bottom); }
 .hero-role { font-size: var(--fs-md); color: var(--color-navy-sub); letter-spacing: var(--ls-widest); margin-bottom: var(--space-5); }
 .hero-copy { font-family: var(--font-hero); font-size: var(--fs-hero); font-weight: var(--fw-bold); line-height: var(--lh-heading); color: var(--color-navy); letter-spacing: var(--ls-heading); }
+.hero-copy .nb { display: inline-block; }
+.hero-sub { word-break: auto-phrase; margin-top: var(--space-6); max-width: 36em; font-size: var(--fs-lg); line-height: var(--lh-base); color: var(--color-text); }
 .hero-btn { margin-top: var(--space-10); }
 
 /* トップ: 各セクション */
@@ -199,6 +201,8 @@ ul, ol { list-style: none; }
   .nav { gap: var(--space-4); flex-wrap: wrap; }
   .hero { padding: var(--hero-pad-sp) 0; }
   .hero-copy { font-size: var(--fs-hero-sp); }
+  .hero-sub { font-size: var(--fs-base); }
+  .pc-only { display: none; }
   .rows > li { grid-template-columns: 1fr; gap: var(--space-1); }
   .steps { grid-template-columns: 1fr 1fr; }
   .cards, .values { grid-template-columns: 1fr; }
