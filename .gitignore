@@ -31,6 +31,7 @@ dist-ssr
 .dev.vars.*
 .env.*
 !.env.example
+!.env.production
 
 # AI Tool Cache and Local Settings
 .serena/cache/
