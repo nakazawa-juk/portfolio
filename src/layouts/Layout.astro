@@ -12,6 +12,8 @@ interface Props {
 const { title, description, noindex = false } = Astro.props;
 const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 const beacon = analyticsToken ? JSON.stringify({ token: analyticsToken }) : undefined;
+const siteName = '中澤 樹希也';
+const canonical = new URL(Astro.url.pathname, 'https://jukiya-nakazawa.com').toString();
 ---
 
 <!doctype html>
@@ -22,8 +24,15 @@ const beacon = analyticsToken ? JSON.stringify({ token: analyticsToken }) : unde
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content={siteName} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />    <link rel="manifest" href="/site.webmanifest" />
     <slot name="head" />
   </head>
   <body>
