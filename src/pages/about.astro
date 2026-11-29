@@ -6,6 +6,9 @@ import Rows from '../components/Rows.astro';
 import Cta from '../components/Cta.astro';
 import { contactEmail } from '../data/site';
 
+// プロフィール写真は MIR-87 で入れる
+// プロフィールの文章は仮。本人の文章に MIR-87 で差し替える
+
 const values = [
   { title: '前例より、納得。', body: '慣習や「いつもこうだから」ではなく、理由に納得できるかで決めます。' },
   { title: '正しさより、理解。', body: '正解を示す前に、相手が何を大切にしているかを知ることから始めます。' },
@@ -39,11 +42,9 @@ const operator = [
 
   <Section title="プロフィール">
     <div class="panel profile">
-      <!-- プロフィール写真は MIR-87 で入れる -->
       <div>
         <p class="profile-name">中澤 樹希也</p>
         <p class="profile-role">AI導入パートナー / エンジニア</p>
-        <!-- 仮の文章。本人の文章に MIR-87 で差し替える -->
         <p>東京の開発会社でエンジニアとして経験を積み、2022年に独立。士業・金融・ITインフラ・食品・ECなど、さまざまな業界で業務システムの開発に携わってきました。現在は愛知県を拠点に、AIの導入と業務の仕組みづくりに取り組んでいます。</p>
       </div>
     </div>
