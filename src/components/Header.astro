@@ -1,0 +1,24 @@
+---
+const links = [
+  { href: '/about', label: '私について' },
+  { href: '/service', label: 'できること' },
+  { href: '/works', label: '実績' },
+  { href: '/contact', label: 'お問い合わせ', className: 'nav-contact' },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/">中澤 樹希也</a>
+    <nav class="nav">
+      {
+        links.map(({ href, label, className }) => (
+          <a class={className} href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
