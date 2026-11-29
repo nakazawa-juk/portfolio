@@ -1,0 +1,16 @@
+# お問い合わせ通知の送信用 Worker（Pages Functions から Service binding で呼ぶ）
+name = "portfolio-mailer"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# 外から直接呼べないよう、公開 URL を作らない
+workers_dev = false
+preview_urls = false
+
+# Cloudflare Email Service の送信 binding
+# https://developers.cloudflare.com/email-service/api/send-emails/workers-api/
+# https://developers.cloudflare.com/email-service/configuration/send-bindings/
+[[send_email]]
+name = "EMAIL"
+destination_address = "contact@jukiya-nakazawa.com"
+allowed_sender_addresses = ["noreply@mail.jukiya-nakazawa.com"]
