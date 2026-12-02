@@ -4,18 +4,18 @@ import Section from '../components/Section.astro';
 import Rows from '../components/Rows.astro';
 import Steps from '../components/Steps.astro';
 import Cta from '../components/Cta.astro';
-import { services, works, industries } from '../data/site';
+import { services } from '../data/site';
 ---
 
 <Layout
   title="中澤 樹希也 | AI導入パートナー"
-  description="「あの人にしか分からない」を、会社の力に。見積や作業の手順など、特定の人の頭の中にある知恵を、社内で使う道具やAIでほかの人にも伝わる形に残します。愛知を拠点に、ご相談からつくった後の手入れまで、まとめてお任せいただけます。"
+  description="「あの人にしか分からない」を、会社の力に。見積や作業の手順など、特定の人の頭の中にある知恵を、社内で使うツールやAIでほかの人にも伝わる形に残します。愛知を拠点に、ご相談からつくった後の手入れまで、まとめてお任せいただけます。"
 >
   <section class="hero">
     <div class="inner">
       <p class="hero-role">AI導入パートナー / エンジニア</p>
       <h1 class="hero-copy"><span class="nb">「あの人にしか</span><span class="nb">分からない」を、</span><br class="pc-only" /><span class="nb">会社の力に。</span></h1>
-      <p class="hero-sub">見積や作業の手順など、特定の人の頭の中にある知恵を、社内で使う道具やAIでほかの人にも伝わる形に残します。愛知を拠点に、ご相談からつくった後の手入れまで、まとめてお任せいただけます。</p>
+      <p class="hero-sub">見積や作業の手順など、特定の人の頭の中にある知恵を、社内で使うツールやAIでほかの人にも伝わる形に残します。愛知を拠点に、ご相談からつくった後の手入れまで、まとめてお任せいただけます。</p>
       <a class="btn hero-btn" href="/contact">初回相談（無料・60分目安）</a>
     </div>
   </section>
@@ -25,30 +25,22 @@ import { services, works, industries } from '../data/site';
     <p class="more"><a href="/service">サービスと料金 →</a></p>
   </Section>
 
-  <Section title="選ばれる理由">
+  <Section title="私の強み">
     <ol class="cards">
-      <li><div class="card-no">01</div><h3 class="card-title">相談から開発・運用まで、一人で。</h3><p>話を聞いた本人が、そのままつくり、動かし続けます。間で話が食い違うことがありません。</p></li>
-      <li><div class="card-no">02</div><h3 class="card-title">業界を問わない開発経験。</h3><p>士業・金融・ITインフラ・食品・ECで、業務のシステムを手がけてきました。</p></li>
-      <li><div class="card-no">03</div><h3 class="card-title">AIを、実際の業務に。</h3><p>稼働中の業務システムに、AIを組み込んできました。</p></li>
+      <li><div class="card-no">01</div><h3 class="card-title">判断の仕組み化</h3><p class="card-copy">勘と経験を、誰でも使える型に。</p><p>ベテランの判断を聞き取り、誰が担当しても同じ答えが出る仕組みに整えます。</p></li>
+      <li><div class="card-no">02</div><h3 class="card-title">AIの事業実装</h3><p class="card-copy">試して終わるAIを、毎日使うAIに。</p><p>業務のどこでAIが効くかを見極め、現場で使われ続けるところまで仕上げます。</p></li>
+      <li><div class="card-no">03</div><h3 class="card-title">過不足のない設計</h3><p class="card-copy">大きくつくらず、効く所だけ。</p><p>今の道具で足りる所は残し、本当に要る所だけをつくる。だから、費用も期間も無駄にしません。</p></li>
     </ol>
   </Section>
 
   <Section title="実績">
-    <Rows items={works.slice(0, 3)} />
-    <p class="section-note">関わった業界　{industries}</p>
+    <p class="section-copy">つくった後の、現場のいま。</p>
+    <p>つくったツールやシステムで、日々の仕事がどう変わったかをご紹介します。</p>
     <p class="more"><a href="/works">手がけた仕事 →</a></p>
   </Section>
 
-  <Section title="大切にしていること">
-    <ul class="values">
-      <li>前例より、納得。</li>
-      <li>正しさより、理解。</li>
-      <li>維持より、更新。</li>
-    </ul>
-    <p class="more"><a href="/about">考え方と経歴 →</a></p>
-  </Section>
-
   <Section title="進め方">
+    <p class="section-copy">決めるのは、見積を見てから。</p>
     <Steps />
   </Section>
 

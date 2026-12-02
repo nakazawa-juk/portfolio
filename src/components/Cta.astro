@@ -13,9 +13,12 @@ const { short = false } = Astro.props;
       short ? (
         <p>初回相談は無料です（60分目安）。</p>
       ) : (
-        <p>小さなご相談でも、お気軽にどうぞ。<br />初回相談は無料です（60分目安）。</p>
+        <>
+          <p class="cta-copy">何を頼むか決まる前でも、ご相談ください。</p>
+          <p>名古屋とその周辺へは、こちらから伺います。<br class="pc-only" />遠方の場合は、オンラインでお話しします。</p>
+        </>
       )
     }
-    <a class="btn" href="/contact">お問い合わせ</a>
+    <a class="btn" href="/contact">{short ? 'お問い合わせ' : '初回相談（無料・60分目安）'}</a>
   </div>
 </section>

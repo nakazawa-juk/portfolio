@@ -133,6 +133,8 @@ ul, ol { list-style: none; }
 .card-no { font-size: var(--fs-xs); color: var(--color-navy-sub); letter-spacing: var(--ls-wider); }
 .card-title { font-size: var(--fs-xl); font-weight: var(--fw-bold); color: var(--color-navy); line-height: var(--lh-heading); margin: var(--space-2) 0 var(--space-3); }
 .cards p { font-size: var(--fs-md); }
+.card-copy { font-weight: var(--fw-bold); color: var(--color-navy); margin-bottom: var(--space-2); }
+.section-copy { font-size: var(--fs-xl); font-weight: var(--fw-bold); color: var(--color-navy); margin-bottom: var(--space-3); }
 .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap); }
 .values li { background: var(--card-bg); padding: var(--card-pad); text-align: center; font-size: var(--fs-2xl); font-weight: var(--fw-bold); color: var(--color-navy); letter-spacing: var(--ls-heading); }
 
@@ -155,10 +157,11 @@ ul, ol { list-style: none; }
 .examples li { display: flex; justify-content: space-between; max-width: 360px; padding: var(--space-1) 0; border-bottom: 1px dotted var(--color-border); }
 .section-note { font-size: var(--fs-sm); color: var(--color-text-sub); margin-top: var(--space-4); }
 
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--grid-gap); margin-top: var(--space-6); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap); margin-top: var(--space-6); }
 .steps li { background: var(--card-bg); padding: var(--space-5); }
 .step-no { font-size: var(--fs-xs); color: var(--color-navy-sub); letter-spacing: var(--ls-wider); }
 .step-title { font-weight: var(--fw-bold); color: var(--color-navy); margin-top: var(--space-1); line-height: var(--lh-heading); }
+.step-body { font-size: var(--fs-md); margin-top: var(--space-3); }
 
 /* 私について・実績・お問い合わせ・ポリシー */
 .panel-pad, .vision, .profile { padding: var(--space-8); }
@@ -176,6 +179,7 @@ ul, ol { list-style: none; }
 .req, .opt { font-size: var(--fs-2xs); font-weight: 400; margin-left: var(--space-2); }
 .req { color: var(--color-required); }
 .opt { color: var(--color-text-sub); }
+.field-note { font-size: var(--fs-sm); font-weight: 400; color: var(--color-text-sub); }
 .form-note { font-size: var(--fs-sm); color: var(--color-text-sub); }
 .form-note a { color: var(--color-navy); text-decoration: underline; text-underline-offset: 4px; }
 .form .btn { align-self: flex-start; border: none; cursor: pointer; font: inherit; font-weight: var(--fw-bold); }
@@ -188,6 +192,7 @@ ul, ol { list-style: none; }
 /* 相談の入口・ボタン */
 .cta { padding: var(--cta-pad) 0; text-align: center; background: var(--cta-bg); }
 .cta p { margin-bottom: var(--space-5); }
+.cta .cta-copy { font-size: var(--fs-xl); font-weight: var(--fw-bold); color: var(--color-navy); margin-bottom: var(--space-3); }
 .btn { display: inline-block; background: var(--color-navy); color: var(--color-white); padding: 14px var(--space-10); border-radius: var(--radius); font-weight: var(--fw-bold); letter-spacing: var(--ls-wide); }
 .btn:hover { background: var(--color-navy-sub); }
 
@@ -204,7 +209,7 @@ ul, ol { list-style: none; }
   .hero-sub { font-size: var(--fs-base); }
   .pc-only { display: none; }
   .rows > li { grid-template-columns: 1fr; gap: var(--space-1); }
-  .steps { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr; }
   .cards, .values { grid-template-columns: 1fr; }
   .profile { flex-direction: column; }
   .form, .panel-pad, .vision, .profile { padding: var(--space-6); }
