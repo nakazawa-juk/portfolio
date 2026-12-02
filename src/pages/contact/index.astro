@@ -29,7 +29,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       <label><span>お名前<span class="req">必須</span></span><input type="text" name="name" maxlength="100" autocomplete="name" required /></label>
       <label><span>会社名<span class="opt">任意</span></span><input type="text" name="company" maxlength="100" autocomplete="organization" /></label>
       <label><span>メールアドレス<span class="req">必須</span></span><input type="email" name="email" maxlength="254" autocomplete="email" required /></label>
-      <label><span>ご相談内容<span class="req">必須</span></span><textarea name="message" rows="8" maxlength="5000" required></textarea></label>
+      <label><span>ご相談内容<span class="req">必須</span></span><textarea name="message" rows="8" maxlength="5000" required></textarea><small class="field-note">困っていることを一行書くだけで構いません。</small></label>
       <p class="form-note">送信いただいた情報の扱いは、<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p>
       {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-size="flexible"></div>}
       <button class="btn" type="submit">送信する</button>
