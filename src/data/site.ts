@@ -8,16 +8,4 @@ export const services = [
   { title: 'ITの相談役', body: 'ソフトの選び方や、ソフト会社から出された金額が妥当かなど、ITで迷ったときの社外の相談先になります。' },
 ];
 
-export const works = [
-  { title: '宅配サービスのECサイト', body: '受注・在庫・顧客の管理と、AIを使った機能を開発' },
-  { title: 'IT資産管理のサービス', body: 'システムの作り直しと、自動テストの高速化' },
-  { title: '人材紹介の営業支援サービス', body: '顧客と契約の管理機能を開発' },
-  { title: '金融商品の申込ページ', body: 'お客様が操作する画面を開発' },
-  { title: 'プロジェクト管理のサービス', body: '社内エンジニアとして開発' },
-  { title: '会員向けのポータルサイト', body: '複数のサービスを一つにまとめる仕組みを新しく開発' },
-  { title: 'ビル入館の顔認証システム', body: 'システムを動かすサーバーまわりを構築' },
-];
-
-export const industries = '士業・金融・ITインフラ・食品・EC';
-
 export const contactEmail = 'contact@jukiya-nakazawa.com';

@@ -2,12 +2,13 @@
 /** 見出し付きのセクション。title を省くと見出しなしで中身だけ置く */
 interface Props {
   title?: string;
+  id?: string;
 }
 
-const { title } = Astro.props;
+const { title, id } = Astro.props;
 ---
 
-<section class="section">
+<section class="section" id={id}>
   <div class="inner">
     {title && <h2 class="section-title">{title}</h2>}
     <slot />
