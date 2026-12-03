@@ -163,13 +163,18 @@ ul, ol { list-style: none; }
 .step-title { font-weight: var(--fw-bold); color: var(--color-navy); margin-top: var(--space-1); line-height: var(--lh-heading); }
 .step-body { font-size: var(--fs-md); margin-top: var(--space-3); }
 
-/* 私について・実績・お問い合わせ・ポリシー */
+/* 私について・お問い合わせ・ポリシー */
 .panel-pad, .vision, .profile { padding: var(--space-8); }
 .vision-copy { font-size: var(--fs-3xl); font-weight: var(--fw-bold); color: var(--color-navy); margin-bottom: var(--space-3); letter-spacing: 0.04em; }
 .profile { display: flex; gap: var(--space-8); align-items: flex-start; }
 .profile-photo { width: 160px; height: 160px; flex-shrink: 0; background: var(--color-bg-alt); color: var(--color-text-sub); display: flex; align-items: center; justify-content: center; font-size: var(--fs-xs); }
 .profile-name { font-size: var(--fs-3xl); font-weight: var(--fw-bold); color: var(--color-navy); letter-spacing: var(--ls-wide); }
 .profile-role { color: var(--color-navy-sub); font-size: var(--fs-sm); margin-bottom: var(--space-4); }
+.career li { padding: var(--space-1) 0; }
+.work-items li { padding: 2px 0; }
+.cards-2 { grid-template-columns: repeat(2, 1fr); }
+.stance-close { margin-top: var(--space-6); }
+#works { scroll-margin-top: var(--space-8); }
 .placeholder { color: var(--color-text-sub); font-size: var(--fs-sm); }
 
 .form { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-10); max-width: var(--read); }
