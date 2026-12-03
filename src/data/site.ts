@@ -9,3 +9,6 @@ export const services = [
 ];
 
 export const contactEmail = 'contact@jukiya-nakazawa.com';
+
+export const phone = '070-8510-0706';
+export const phoneHref = 'tel:07085100706';

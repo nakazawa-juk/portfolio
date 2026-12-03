@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Section from '../components/Section.astro';
 import Rows from '../components/Rows.astro';
 import Cta from '../components/Cta.astro';
-import { contactEmail } from '../data/site';
+import { contactEmail, phone } from '../data/site';
 
 // プロフィール写真は MIR-87 で入れる
 
@@ -31,7 +31,7 @@ const works = [
   },
   { industry: '税理士業界', items: ['営業の業務効率化システム（開発）'] },
   { industry: '金融', items: ['金融商品のオンライン申込画面（開発）'] },
-  { industry: 'ITインフラ', items: ['品質検査の時間短縮に向けた改善（原因の特定・改善策の設計）'] },
+  { industry: 'ITインフラ', items: ['システム改修のたびに自動で行う、動作確認の時間短縮に向けた改善（原因の特定・改善策の設計）'] },
 ];
 
 const stances = [
@@ -50,7 +50,7 @@ const values = [
 const operator = [
   { title: '運営者', body: '中澤 樹希也' },
   { title: '拠点', body: '愛知県' },
-  { title: '連絡先', body: contactEmail },
+  { title: '連絡先', body: `${contactEmail} ／ ${phone}` },
   { title: 'インボイス制度', body: '登録済み' },
 ];
 ---

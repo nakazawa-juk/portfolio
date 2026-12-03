@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
 import Section from '../../components/Section.astro';
+import { phone, phoneHref } from '../../data/site';
 
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
@@ -25,6 +26,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   <PageHead title="お問い合わせ">小さなご相談でも、お気軽にどうぞ。<br />初回相談は無料です（60分目安）。</PageHead>
 
   <Section>
+    <p class="phone-line">お電話でも、ご相談いただけます。<a href={phoneHref}>{phone}</a></p>
     <form class="panel form" action="/api/contact" method="post">
       <label><span>お名前<span class="req">必須</span></span><input type="text" name="name" maxlength="100" autocomplete="name" required /></label>
       <label><span>会社名<span class="opt">任意</span></span><input type="text" name="company" maxlength="100" autocomplete="organization" /></label>
