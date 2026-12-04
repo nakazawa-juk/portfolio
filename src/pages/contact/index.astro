@@ -2,13 +2,14 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
 import Section from '../../components/Section.astro';
+import { phone, phoneHref } from '../../data/site';
 
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 
 <Layout
   title="お問い合わせ | 中澤 樹希也"
-  description="小さなご相談でも、お気軽にどうぞ。初回相談は無料です（60分目安）。2日以内にご返信します。"
+  description="現場の言葉のまま、お聞かせください。初回相談は無料です（60分目安）。名古屋とその周辺なら御社へ伺い、遠方の場合はオンラインでお話しします。お電話でもご相談いただけます。"
 >
   {
     turnstileSiteKey && (
@@ -22,14 +23,20 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     )
   }
 
-  <PageHead title="お問い合わせ">小さなご相談でも、お気軽にどうぞ。<br />初回相談は無料です（60分目安）。</PageHead>
+  <PageHead title="お問い合わせ" />
 
   <Section>
+    <div class="contact-lead">
+      <p class="section-copy">現場の言葉のまま、お聞かせください。</p>
+      <p>初回相談は無料です（60分目安）。名古屋とその周辺なら御社へ伺い、遠方の場合はオンラインでお話しします。その後の料金は「<a href="/service">サービスと料金</a>」に載せています。</p>
+      <p class="phone-line">お電話でも、ご相談いただけます。<a href={phoneHref}>{phone}</a></p>
+      <p>その場でお聞きするか、日を決めてこちらで準備のうえお話しするかは、お電話で決めます。</p>
+    </div>
     <form class="panel form" action="/api/contact" method="post">
       <label><span>お名前<span class="req">必須</span></span><input type="text" name="name" maxlength="100" autocomplete="name" required /></label>
       <label><span>会社名<span class="opt">任意</span></span><input type="text" name="company" maxlength="100" autocomplete="organization" /></label>
       <label><span>メールアドレス<span class="req">必須</span></span><input type="email" name="email" maxlength="254" autocomplete="email" required /></label>
-      <label><span>ご相談内容<span class="req">必須</span></span><textarea name="message" rows="8" maxlength="5000" required></textarea><small class="field-note">困っていることを一行書くだけで構いません。</small></label>
+      <label><span>ご相談内容<span class="req">必須</span></span><textarea name="message" rows="8" maxlength="5000" required></textarea><small class="field-note">困っていることを一行書くだけで構いません。<br />いただいた情報は、ご相談への回答以外の目的には使用しません。秘密保持契約（NDA）の締結をご希望の場合は、その旨をご記入ください。</small></label>
       <p class="form-note">送信いただいた情報の扱いは、<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p>
       {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-size="flexible"></div>}
       <button class="btn" type="submit">送信する</button>

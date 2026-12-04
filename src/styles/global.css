@@ -175,6 +175,11 @@ ul, ol { list-style: none; }
 .cards-2 { grid-template-columns: repeat(2, 1fr); }
 .stance-close { margin-top: var(--space-6); }
 #works { scroll-margin-top: var(--space-8); }
+.contact-lead { margin-bottom: var(--space-8); }
+.contact-lead p + p { margin-top: var(--space-3); }
+.contact-lead a { color: var(--color-navy); text-decoration: underline; text-underline-offset: 4px; }
+.phone-line { font-weight: var(--fw-bold); }
+.phone-line a { margin-left: var(--space-2); white-space: nowrap; text-decoration: none; }
 .placeholder { color: var(--color-text-sub); font-size: var(--fs-sm); }
 
 .form { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-10); max-width: var(--read); }
