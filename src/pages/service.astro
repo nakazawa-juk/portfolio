@@ -10,15 +10,16 @@ import { services } from '../data/site';
 
 <Layout
   title="できること | 中澤 樹希也"
-  description="サービスと料金。手作業を減らす、仕事を仕組みにする、ちょうどいい道具をつくる、AIを根づかせる、ITの相談役。ご依頼の形はスポット相談・月額顧問・プロジェクトです。"
+  description="サービスと料金。知恵を、会社に残す。手作業を減らす。会社に合うソフトをつくる。AIを仕事に組み込む。ITの相談役。ご依頼はスポット相談・月額顧問・プロジェクトからお選びいただけます。"
 >
   <PageHead title="できること">サービスと料金</PageHead>
 
-  <Section title="できること">
+  <Section title="サービス内容">
     <Rows items={services} />
+    <p class="section-note">どれか一つだけのご依頼も、お受けします。</p>
   </Section>
 
-  <Section title="ご依頼の形（税抜）">
+  <Section title="料金（税抜）">
     <div class="panel">
       <ul class="rows">
         <li><div class="row-title">スポット相談</div><div><div class="row-price">1時間 1万円</div></div></li>
@@ -28,9 +29,9 @@ import { services } from '../data/site';
           <div>
             <div class="row-price">内容に応じてお見積もり</div>
             <ul class="examples">
-              <li><span>業務の自動化</span><span>10万円〜</span></li>
-              <li><span>社内ツール</span><span>30万円〜</span></li>
-              <li><span>業務システム・ECサイト</span><span>100万円〜</span></li>
+              <li><span>作業の自動化（転記・集計など）</span><span>10万円〜</span></li>
+              <li><span>専用のソフト（一つの業務向け）</span><span>30万円〜</span></li>
+              <li><span>専用のソフト（受注・在庫・顧客など、複数の業務をまとめて）</span><span>100万円〜</span></li>
             </ul>
           </div>
         </li>
