@@ -154,7 +154,7 @@ ul, ol { list-style: none; }
 .row-price { font-weight: var(--fw-bold); color: var(--color-navy); font-size: var(--fs-xl); }
 .row-note { font-size: var(--fs-sm); color: var(--color-text-sub); }
 .examples { margin-top: var(--space-3); font-size: var(--fs-sm); }
-.examples li { display: flex; justify-content: space-between; max-width: 360px; padding: var(--space-1) 0; border-bottom: 1px dotted var(--color-border); }
+.examples li { display: flex; justify-content: space-between; gap: var(--space-4); max-width: 520px; padding: var(--space-1) 0; border-bottom: 1px dotted var(--color-border); }
 .section-note { font-size: var(--fs-sm); color: var(--color-text-sub); margin-top: var(--space-4); }
 
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap); margin-top: var(--space-6); }
