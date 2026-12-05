@@ -23,17 +23,17 @@ typography:
     letterSpacing: 0.01em
   page-title:
     fontSize: 32px
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.4
     letterSpacing: 0.047em
   section-title:
     fontSize: 22px
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.4
     letterSpacing: 0.047em
   card-title:
     fontSize: 18px
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.25
     letterSpacing: 0.04em
   lead:                     # 見出しの下の一言（section-copy・card-copy・cta-copy）
@@ -121,7 +121,8 @@ components:
 ## Typography
 
 - ゴシックは Noto Sans JP の可変フォント1本（太さ 400〜700）。トップの最初の画面の見出しだけ明朝のまま
-- 太さは 400 / 500 / 600 / 700 の4段で使い分ける。見出しは 500、見出しの下の一言は 600、ボタンは 700
+- 太さは 400 / 500 / 600 / 700 の4段で使い分ける。見出し・見出しの下の一言・項目名は 600、ナビは 500、ボタンは 700
+- 見出しを 500 にしない。お手本は見出しが 34px と大きいので 500 でも負けないが、このサイトの見出しは 22px で、600 の項目名より細く見えて太さの順が逆になる
 - 行間は要素ごとに比率で書く。長い段落は 1.9、短い文（カード・ステップ・一覧）は 1.5、見出しは 1.4、カードの見出しは 1.25
 - 字間は本文に配らず、要素ごとに em で当てる。大きい文字ほど狭くする（最初の画面の見出し 0.01em、ページ・セクションの見出し 0.047em、カードの見出しとボタン 0.04em、ナビと番号 0.02em）
 
@@ -176,7 +177,6 @@ components:
 | 項目 | 今 | これから |
 |---|---|---|
 | ゴシックの書体 | ヒラギノ優先（パソコン・スマホに入っている書体） | Noto Sans JP 1本 |
-| 見出しの太さ | 600 | 500 |
 | 本文の字間 | 0.02em を全体に | なし（要素ごとに当てる） |
 | 短い文の行間 | 1.9 | 1.5 |
 | セクションの間 | 96px | 80px |

@@ -25,7 +25,7 @@
   --cta-bg: var(--color-white);
 
   /* 文字 */
-  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --font-sans: "Noto Sans JP", sans-serif;
   --font-serif: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif;
   --font-heading: var(--font-sans);
   --font-hero: var(--font-serif);
@@ -46,7 +46,7 @@
   --fw-bold: 600;
   --lh-base: 1.9;
   --lh-heading: 1.6;
-  --ls-base: 0.02em;
+  --ls-base: normal;
   --ls-heading: 0.06em;
   --ls-wide: 0.08em;
   --ls-wider: 0.1em;
