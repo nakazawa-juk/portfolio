@@ -108,7 +108,7 @@ main { flex: 1; }
 a { color: inherit; text-decoration: none; }
 
 /* 言葉の途中で改行しない・最後の行に1〜2文字だけ残さない（見出し・一言・カードの文） */
-.page-head h1, .section-title, .section-copy, .card-title, .cards p, .step-title, .step-body, .row-title, .cta-copy, .vision-copy {
+.page-head h1, .section-title, .section-copy, .card-title, .cards p, .step-title, .step-body, .row-title, .cta-copy, .vision-copy, .examples li > span:first-child {
   word-break: auto-phrase;
   overflow-wrap: anywhere;
   text-wrap: pretty;
