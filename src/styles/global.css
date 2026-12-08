@@ -161,6 +161,8 @@ ul, ol { list-style: none; }
 .section-title { font-family: var(--font-heading); font-size: var(--fs-3xl); font-weight: var(--fw-bold); color: var(--color-navy); border-left: 4px solid var(--color-navy); padding: 2px 0 2px var(--space-4); margin-bottom: var(--space-6); }
 .panel { background: var(--card-bg); padding: var(--panel-pad-y) var(--panel-pad-x); border: 1px solid var(--color-border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
 
+.section .inner > p:not(.section-copy) + .panel { margin-top: var(--space-6); }
+
 .rows > li { display: grid; grid-template-columns: var(--row-label) 1fr; gap: var(--space-6); padding: var(--space-6) 0; border-bottom: 1px solid var(--color-border); }
 .rows > li:last-child { border-bottom: none; }
 .row-title { font-weight: var(--fw-bold); color: var(--color-navy); }
