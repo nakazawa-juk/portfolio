@@ -98,7 +98,7 @@ components:
     padding: "{spacing.card-pad}"
   input:
     backgroundColor: "{colors.page}"
-    border: none
+    border: 1px solid border
     rounded: "{rounded.control}"
     focus: 2px solid primary-sub
   section-title:
@@ -148,7 +148,7 @@ components:
 - 一覧：白いパネルの中で、左に項目名、右に説明。行は細い線で区切る
 - 進め方：STEP 1〜3 のカード
 - 相談の入口：白い帯の中央に、一言とボタン
-- 入力欄：灰色の面・枠なし・角 8px。フォーカスはくすみ青の枠
+- 入力欄：灰色の面・ごく薄い枠・角 8px。フォーカスはくすみ青の枠。枠を外さない（白いパネルの上で欄の端がぼやけ、年配の読み手に入力欄と分かりにくくなる）
 - フッター：濃紺の帯に名前とプライバシーポリシー
 
 ## Do's and Don'ts
@@ -189,4 +189,4 @@ components:
 | カードの内側 / カードどうし | 28px / 16px | 24px / 32px |
 | カードの角・枠・影 | 角なし・枠なし・影なし | 12px・細い枠・ごく淡い影 |
 | ボタン・入力欄の角 | 2px | 8px |
-| 入力欄 | 白い面に枠 | 灰色の面・枠なし |
+| 入力欄 | 白い面に枠・角 2px | 灰色の面に薄い枠・角 8px |
