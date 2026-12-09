@@ -1,21 +1,19 @@
 ---
-/** 見出しと説明が横に並ぶ一覧（パネル入り） */
+/** 左に項目名、右に中身の表（白いパネル入り）。body を配列にすると「／」でつなぎ、それぞれを途中で改行しない */
 interface Props {
-  items: { title: string; body: string }[];
+  items: { title: string; body: string | string[] }[];
 }
 
 const { items } = Astro.props;
 ---
 
-<div class="panel">
-  <ul class="rows">
-    {
-      items.map(({ title, body }) => (
-        <li>
-          <div class="row-title">{title}</div>
-          <div>{body}</div>
-        </li>
-      ))
-    }
-  </ul>
-</div>
+<ul class="info">
+  {
+    items.map(({ title, body }) => (
+      <li>
+        <div class="info-key">{title}</div>
+        <div>{Array.isArray(body) ? body.map((part, i) => <>{i > 0 && ' ／ '}<span class="nb">{part}</span></>) : body}</div>
+      </li>
+    ))
+  }
+</ul>

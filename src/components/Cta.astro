@@ -1,5 +1,8 @@
 ---
-/** 相談の入口。short のときは「初回相談は無料です」の1行だけ出す */
+/** 相談の入口。short のときは「初回相談は無料です」の1行と「お問い合わせ」のボタンだけ出す */
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+
 interface Props {
   short?: boolean;
 }
@@ -7,18 +10,17 @@ interface Props {
 const { short = false } = Astro.props;
 ---
 
-<section class="cta">
-  <div class="inner">
-    {
-      short ? (
-        <p>初回相談は無料です（60分目安）。</p>
-      ) : (
-        <>
-          <p class="cta-copy">何を頼むか決まる前でも、ご相談ください。</p>
-          <p>名古屋とその周辺へは、こちらから伺います。<br class="pc-only" />遠方の場合は、オンラインでお話しします。</p>
-        </>
-      )
-    }
-    <a class="btn" href="/contact">{short ? 'お問い合わせ' : '初回相談（無料・60分目安）'}</a>
-  </div>
-</section>
+<Section band="gray" arc class="cta">
+  <Icon name="chat" class="cta-icon" />
+  {
+    short ? (
+      <p class="cta-copy">初回相談は無料です（60分目安）。</p>
+    ) : (
+      <>
+        <p class="cta-copy">何を頼むか決まる前でも、ご相談ください。</p>
+        <p class="cta-body">名古屋とその周辺へは、こちらから伺います。<br class="pc-only" />遠方の場合は、オンラインでお話しします。</p>
+      </>
+    )
+  }
+  <a class="btn" href="/contact">{short ? 'お問い合わせ' : '初回相談（無料・60分目安）'}<Icon name="arrow" /></a>
+</Section>

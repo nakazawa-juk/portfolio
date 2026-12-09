@@ -2,10 +2,19 @@
 import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import Section from '../components/Section.astro';
-import Rows from '../components/Rows.astro';
 import Steps from '../components/Steps.astro';
 import Cta from '../components/Cta.astro';
+import Icon from '../components/Icon.astro';
 import { services } from '../data/site';
+
+// サービス内容の並び順と同じ順のアイコン
+const serviceIcons = ['book', 'repeat', 'app', 'sparkle', 'chatq'];
+
+const examples = [
+  { label: '作業の自動化（転記・集計など）', price: '10' },
+  { label: '専用のソフト（一つの業務向け）', price: '30' },
+  { label: '専用のソフト（受注・在庫・顧客など、複数の業務をまとめて）', price: '100' },
+];
 ---
 
 <Layout
@@ -15,30 +24,39 @@ import { services } from '../data/site';
   <PageHead title="できること">サービスと料金</PageHead>
 
   <Section title="サービス内容">
-    <Rows items={services} />
+    <ul class="feat">
+      {
+        services.map(({ title, body }, i) => (
+          <li>
+            <div class="feat-ico"><Icon name={serviceIcons[i]} /></div>
+            <div><h3 class="feat-title">{title}</h3><p class="feat-body">{body}</p></div>
+          </li>
+        ))
+      }
+    </ul>
     <p class="section-note">どれか一つだけのご依頼も、お受けします。</p>
   </Section>
 
-  <Section title="料金（税抜）">
-    <div class="panel">
-      <ul class="rows">
-        <li><div class="row-title">スポット相談</div><div><div class="row-price">1時間 1万円</div></div></li>
-        <li><div class="row-title">月額顧問</div><div><div class="row-price">月5万円〜</div><div class="row-note">月10時間ほど</div></div></li>
-        <li>
-          <div class="row-title">プロジェクト</div>
-          <div>
-            <div class="row-price">内容に応じてお見積もり</div>
-            <ul class="examples">
-              <li><span>作業の自動化（転記・集計など）</span><span>10万円〜</span></li>
-              <li><span>専用のソフト（一つの業務向け）</span><span>30万円〜</span></li>
-              <li><span>専用のソフト（受注・在庫・顧客など、複数の業務をまとめて）</span><span>100万円〜</span></li>
-            </ul>
-          </div>
-        </li>
+  <div class="wrap-white">
+    <Section title="料金（税抜）" band="navy">
+      <ul class="plans">
+        <li class="plan"><Icon name="chat" /><h3 class="plan-name">初回相談</h3><p class="plan-price"><span class="big">無料</span></p><p class="plan-note">60分目安</p></li>
+        <li class="plan"><Icon name="clock" /><h3 class="plan-name">スポット相談</h3><p class="plan-price"><span class="pre">1時間</span><span class="big">1</span><span class="unit">万円</span></p></li>
+        <li class="plan"><Icon name="calendar" /><h3 class="plan-name">月額顧問</h3><p class="plan-price"><span class="unit">月</span><span class="big">5</span><span class="unit">万円〜</span></p><p class="plan-note">月10時間ほど</p></li>
       </ul>
-    </div>
-    <p class="section-note">金額は、つくる範囲・期間・関わり方で決まります。</p>
-  </Section>
+      <div class="plan-project">
+        <div class="plan-project-head"><Icon name="layers" /><h3 class="plan-name">プロジェクト</h3><p class="plan-quote">内容に応じて<br />お見積もり</p></div>
+        <ul class="ex">
+          {
+            examples.map(({ label, price }) => (
+              <li><span class="ex-label">{label}</span><span class="ex-price"><span class="big">{price}</span><span class="unit">万円〜</span></span></li>
+            ))
+          }
+        </ul>
+      </div>
+      <p class="section-note">金額は、つくる範囲・期間・関わり方で決まります。</p>
+    </Section>
+  </div>
 
   <Section title="進め方">
     <Steps />

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
 ---
 
 <Layout
@@ -9,9 +10,7 @@ import PageHead from '../components/PageHead.astro';
   noindex
 >
   <PageHead title="ページが見つかりません">お探しのページは、移動したか削除された可能性があります。</PageHead>
-  <section class="section">
-    <div class="inner">
-      <a class="btn" href="/">トップへ戻る</a>
-    </div>
-  </section>
+  <Section class="back">
+    <a class="btn" href="/">トップへ戻る</a>
+  </Section>
 </Layout>

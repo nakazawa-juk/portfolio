@@ -1,5 +1,21 @@
+---
+/** 進め方。番号の丸を線でつなぐ（スマホでは縦の線） */
+const steps = [
+  { title: ['初回相談', '（無料・60分目安）'], body: 'お悩みを伺って整理し、ソフトやAIで解決できるかどうかと、おおよその費用をお伝えします。' },
+  { title: ['お見積もり'], body: '進め方と金額を、初回相談から3日ほどでお出しします。' },
+  { title: ['ご納得のうえで着手'], body: 'お見積もりを見てお断りいただいても、費用はかかりません。' },
+];
+---
+
 <ol class="steps">
-  <li><div class="step-no">STEP 1</div><div class="step-title">初回相談<br />（無料・60分目安）</div><p class="step-body">お悩みを伺って整理し、ソフトやAIで解決できるかどうかと、おおよその費用をお伝えします。</p></li>
-  <li><div class="step-no">STEP 2</div><div class="step-title">お見積もり</div><p class="step-body">進め方と金額を、初回相談から3日ほどでお出しします。</p></li>
-  <li><div class="step-no">STEP 3</div><div class="step-title">ご納得のうえで着手</div><p class="step-body">お見積もりを見てお断りいただいても、費用はかかりません。</p></li>
+  {
+    steps.map(({ title, body }, i) => (
+      <li>
+        <div class="step-dot" aria-hidden="true">{i + 1}</div>
+        <div class="step-no">STEP {i + 1}</div>
+        <div class="step-title">{title.map((line, j) => (j === 0 ? line : <><br />{line}</>))}</div>
+        <p class="step-body">{body}</p>
+      </li>
+    ))
+  }
 </ol>
