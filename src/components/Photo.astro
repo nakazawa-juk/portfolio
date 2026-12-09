@@ -1,0 +1,14 @@
+---
+/**
+ * 写真の仮置き。画面には写真のアイコンだけを出す。
+ * 何の写真を入れるかは、直前の HTML コメントと data-photo に残す。
+ */
+interface Props {
+  photo: string;
+  class?: string;
+}
+
+const { photo, class: className } = Astro.props;
+---
+
+<Fragment set:html={`<!-- 写真：${photo} -->`} /><div class:list={['ph', className]} data-photo={photo} role="img" aria-label="写真（準備中）"><svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-photo" /></svg></div>

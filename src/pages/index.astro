@@ -1,10 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Section from '../components/Section.astro';
-import Rows from '../components/Rows.astro';
 import Steps from '../components/Steps.astro';
 import Cta from '../components/Cta.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Skyline from '../components/Skyline.astro';
 import { services } from '../data/site';
+
+// できることのカードに入れる写真（上2枚は大きく、下3枚は小さく並べる）
+const servicePhotos = ['ベテランに聞き取りをする様子', '事務の作業風景', '受注・在庫の管理画面', 'AIを使う画面', '社長と打ち合わせる本人'];
+const serviceCards = services.map((service, i) => ({ ...service, photo: servicePhotos[i] }));
+const serviceRows = [serviceCards.slice(0, 2), serviceCards.slice(2)];
+
+const points = [
+  { icon: 'workflow', title: '判断の仕組み化', copy: '勘と経験を、誰でも使える型に。', body: 'ベテランの判断を聞き取り、誰が担当しても同じ答えが出る仕組みに整えます。' },
+  { icon: 'cpu', title: 'AIの事業実装', copy: '試して終わるAIを、毎日使うAIに。', body: '業務のどこでAIが効くかを見極め、現場で使われ続けるところまで仕上げます。' },
+  { icon: 'scale', title: '過不足のない設計', copy: '大きくつくらず、効く所だけ。', body: '今の道具で足りる所は残し、本当に要る所だけをつくる。だから、費用も期間も無駄にしません。' },
+];
 ---
 
 <Layout
@@ -16,33 +29,106 @@ import { services } from '../data/site';
       <p class="hero-role">AI導入パートナー / エンジニア</p>
       <h1 class="hero-copy"><span class="nb">「あの人にしか</span><span class="nb">分からない」を、</span><br class="pc-only" /><span class="nb">会社の力に。</span></h1>
       <p class="hero-sub">見積や作業の手順など、特定の人の頭の中にある知恵を、社内で使うソフトやAIでほかの人にも伝わる形に残します。愛知を拠点に、ご相談からつくった後の手入れまで、まとめてお任せいただけます。</p>
-      <a class="btn hero-btn" href="/contact">初回相談（無料・60分目安）</a>
+
+      <div class="flow" role="img" aria-label="頭の中にある知恵を、手順書・画面にして、ほかの人にも伝える流れ">
+        <div class="flow-item">
+          <div class="flow-figure">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <path class="soft" d="M60 6v7M36 13l4.5 5M84 13l-4.5 5" />
+              <circle cx="60" cy="50" r="28" />
+              <path d="M18 112c0-22 18-32 42-32s42 10 42 32" />
+              <path class="soft" d="M54 57a10 10 0 1 1 12 0l-1 4h-10z" />
+              <path class="soft" d="M56 66h8" />
+            </svg>
+          </div>
+          <p class="flow-label">頭の中にある知恵</p>
+        </div>
+        <svg class="flow-arrow" viewBox="0 0 56 28" aria-hidden="true"><path d="M4 14h46M42 6l8 8-8 8" /></svg>
+        <div class="flow-item">
+          <div class="flow-figure">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <rect x="14" y="14" width="54" height="72" rx="4" />
+              <path class="soft" d="M24 30h34M24 41h34M24 52h22" />
+              <rect class="fill-white" x="44" y="46" width="64" height="44" rx="4" />
+              <path class="soft" d="M54 58h20M54 68h44M54 78h30" />
+              <path d="M76 90v10M64 102h24" />
+            </svg>
+          </div>
+          <p class="flow-label">手順書・画面</p>
+        </div>
+        <svg class="flow-arrow" viewBox="0 0 56 28" aria-hidden="true"><path d="M4 14h46M42 6l8 8-8 8" /></svg>
+        <div class="flow-item">
+          <div class="flow-figure">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="soft" cx="24" cy="54" r="12" />
+              <path class="soft" d="M4 102c0-16 8-22 20-22 5 0 9 1 12 4" />
+              <circle class="soft" cx="96" cy="54" r="12" />
+              <path class="soft" d="M116 102c0-16-8-22-20-22-5 0-9 1-12 4" />
+              <circle cx="60" cy="44" r="16" />
+              <path d="M32 104c0-22 12-32 28-32s28 10 28 32" />
+            </svg>
+          </div>
+          <p class="flow-label">ほかの人にも</p>
+        </div>
+      </div>
+
+      <a class="btn hero-btn" href="/contact">初回相談（無料・60分目安）<Icon name="arrow" /></a>
     </div>
   </section>
 
-  <Section title="できること">
-    <Rows items={services} />
-    <p class="more"><a href="/service">サービスと料金 →</a></p>
+  <Section title="できること" band="gray" arc>
+    {
+      serviceRows.map((row, r) => (
+        <ul class:list={['svc-grid', r === 0 ? 'svc-2' : 'svc-3']}>
+          {row.map(({ title, body, photo }) => (
+            <li class="svc">
+              <div class="svc-photo">
+                <Photo photo={photo} />
+                <h3 class="svc-title">{title}</h3>
+              </div>
+              <p class="svc-body">{body}</p>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+    <p class="section-more"><a class="more-link" href="/service">サービスと料金<span class="arrow"><Icon name="arrow" /></span></a></p>
   </Section>
 
-  <Section title="私の強み">
-    <ol class="cards">
-      <li><div class="card-no">01</div><h3 class="card-title">判断の仕組み化</h3><p class="card-copy">勘と経験を、誰でも使える型に。</p><p>ベテランの判断を聞き取り、誰が担当しても同じ答えが出る仕組みに整えます。</p></li>
-      <li><div class="card-no">02</div><h3 class="card-title">AIの事業実装</h3><p class="card-copy">試して終わるAIを、毎日使うAIに。</p><p>業務のどこでAIが効くかを見極め、現場で使われ続けるところまで仕上げます。</p></li>
-      <li><div class="card-no">03</div><h3 class="card-title">過不足のない設計</h3><p class="card-copy">大きくつくらず、効く所だけ。</p><p>今の道具で足りる所は残し、本当に要る所だけをつくる。だから、費用も期間も無駄にしません。</p></li>
-    </ol>
-  </Section>
+  <div class="wrap-gray">
+    <Section title="私の強み" band="navy">
+      <ol class="points">
+        {
+          points.map(({ icon, title, copy, body }, i) => (
+            <li class:list={['point', { reverse: i % 2 === 1 }]}>
+              <div class="point-figure"><span class="point-no">Point {String(i + 1).padStart(2, '0')}</span><Icon name={icon} /></div>
+              <div class="point-text">
+                <h3 class="point-title">{title}</h3>
+                <p class="point-copy-wrap"><span class="point-copy">{copy}</span></p>
+                <p class="point-body">{body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </Section>
 
-  <Section title="実績">
-    <p class="section-copy">一社ごとに、違う仕組み。</p>
-    <p>在庫の管理、営業の効率化、オンラインの申込画面など、これまでに手がけた仕事を一覧にしています。</p>
-    <p class="more"><a href="/about#works">手がけた仕事 →</a></p>
-  </Section>
+    <Section band="gray" class="band-works">
+      <Skyline slot="bg" />
+      <div class="works">
+        <div>
+          <div class="section-head"><h2 class="section-title">実績</h2><p class="section-copy">一社ごとに、違う仕組み。</p></div>
+          <p class="works-body">在庫の管理、営業の効率化、オンラインの申込画面など、これまでに手がけた仕事を一覧にしています。</p>
+          <p class="more-wrap"><a class="more-link" href="/about#works">手がけた仕事<span class="arrow"><Icon name="arrow" /></span></a></p>
+        </div>
+        <Photo photo="手がけた仕事の画面" class="works-photo" />
+      </div>
+    </Section>
 
-  <Section title="進め方">
-    <p class="section-copy">決めるのは、見積を見てから。</p>
-    <Steps />
-  </Section>
+    <Section title="進め方" copy="決めるのは、見積を見てから。">
+      <Steps />
+    </Section>
 
-  <Cta />
+    <Cta />
+  </div>
 </Layout>

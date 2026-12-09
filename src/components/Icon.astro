@@ -1,0 +1,11 @@
+---
+/** 線のアイコン1つ。形は IconSprite.astro の symbol（id は i-<name>） */
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg class:list={['ico', className]} viewBox="0 0 24 24" aria-hidden="true"><use href={`#i-${name}`} /></svg>

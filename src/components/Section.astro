@@ -1,16 +1,32 @@
 ---
-/** 見出し付きのセクション。title を省くと見出しなしで中身だけ置く */
+/**
+ * 帯1本ぶんのセクション。title を省くと見出しなしで中身だけ置く。
+ * band：帯の地の色（white / gray / navy）。arc：上辺をゆるい弧にする（gray の帯で使う）
+ * slot "bg"：中身の後ろに敷く飾り（実績のビルのシルエットなど）
+ */
 interface Props {
   title?: string;
+  copy?: string;
+  band?: 'white' | 'gray' | 'navy';
+  arc?: boolean;
   id?: string;
+  class?: string;
 }
 
-const { title, id } = Astro.props;
+const { title, copy, band = 'white', arc = false, id, class: className } = Astro.props;
 ---
 
-<section class="section" id={id}>
+<section class:list={['band', `band-${band}`, { 'band-arc': arc }, className]} id={id}>
+  <slot name="bg" />
   <div class="inner">
-    {title && <h2 class="section-title">{title}</h2>}
+    {
+      title && (
+        <div class="section-head">
+          <h2 class="section-title">{title}</h2>
+          {copy && <p class="section-copy">{copy}</p>}
+        </div>
+      )
+    }
     <slot />
   </div>
 </section>

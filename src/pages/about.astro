@@ -3,10 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import Section from '../components/Section.astro';
 import Rows from '../components/Rows.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
 import Cta from '../components/Cta.astro';
 import { contactEmail, phone } from '../data/site';
 
-// プロフィール写真は MIR-87 で入れる
+// プロフィール写真は MIR-87 で入れる（それまでは写真の仮置き）
 
 const career = [
   '青森県弘前市の、りんご園の家に生まれる。',
@@ -22,6 +24,8 @@ const career = [
 const works = [
   {
     industry: '食品の通信販売',
+    icon: 'bag',
+    size: 'wide',
     items: [
       '担当者の判断をルール化した、在庫管理と商品選定の自動化（設計開発）',
       'AIが商品を提案する、販売サイトの構築（設計開発）',
@@ -29,9 +33,9 @@ const works = [
       '社内業務の効率化に向けた、管理画面の改善（提案・開発）',
     ],
   },
-  { industry: '税理士業界', items: ['営業の業務効率化システム（開発）'] },
-  { industry: '金融', items: ['金融商品のオンライン申込画面（開発）'] },
-  { industry: 'ITインフラ', items: ['システム改修のたびに自動で行う、動作確認の時間短縮に向けた改善（原因の特定・改善策の設計）'] },
+  { industry: '税理士業界', icon: 'calc', items: ['営業の業務効率化システム（開発）'] },
+  { industry: '金融', icon: 'bank', items: ['金融商品のオンライン申込画面（開発）'] },
+  { industry: 'ITインフラ', icon: 'server', size: 'full', items: ['システム改修のたびに自動で行う、動作確認の時間短縮に向けた改善（原因の特定・改善策の設計）'] },
 ];
 
 const stances = [
@@ -50,7 +54,7 @@ const values = [
 const operator = [
   { title: '運営者', body: '中澤 樹希也' },
   { title: '拠点', body: '愛知県' },
-  { title: '連絡先', body: `${contactEmail} ／ ${phone}` },
+  { title: '連絡先', body: [contactEmail, phone] },
   { title: 'インボイス制度', body: '登録済み' },
 ];
 ---
@@ -61,13 +65,13 @@ const operator = [
 >
   <PageHead title="私について">考え方と経歴</PageHead>
 
-  <Section>
-    <p class="section-copy">まず、御社の商売を知ることから。</p>
-    <p>業務の困りごとと、今のやり方が続いてきた背景を伺い、ソフトやAIで御社に合う仕組みをつくります。</p>
+  <Section class="about-intro">
+    <p class="about-lead">まず、御社の商売を知ることから。</p>
+    <p class="about-lead-body">業務の困りごとと、今のやり方が続いてきた背景を伺い、ソフトやAIで御社に合う仕組みをつくります。</p>
   </Section>
 
-  <Section title="略歴">
-    <div class="panel profile">
+  <Section title="略歴" band="gray" arc>
+    <div class="profile">
       <div>
         <p class="profile-name">中澤 樹希也</p>
         <p class="profile-role">AI導入パートナー / エンジニア</p>
@@ -75,33 +79,32 @@ const operator = [
           {career.map((line) => <li>{line}</li>)}
         </ul>
       </div>
+      <div class="profile-photo-wrap"><Photo photo="本人のプロフィール写真（上半身・正面）" class="profile-photo" /></div>
     </div>
   </Section>
 
   <Section title="手がけた仕事" id="works">
-    <p>これまでエンジニアとして、さまざまな会社で事業を担う方々と課題を話し合いながら、業務のシステムをつくってきました。いまは、ご相談の段階から関わり、つくった後の手入れまでお引き受けします。</p>
-    <div class="panel works">
-      <ul class="rows">
-        {
-          works.map(({ industry, items }) => (
-            <li>
-              <div class="row-title">{industry}</div>
-              <ul class="work-items">
-                {items.map((item) => <li>{item}</li>)}
-              </ul>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    <p class="section-lead">これまでエンジニアとして、さまざまな会社で事業を担う方々と課題を話し合いながら、業務のシステムをつくってきました。いまは、ご相談の段階から関わり、つくった後の手入れまでお引き受けします。</p>
+    <ul class="work-list">
+      {
+        works.map(({ industry, icon, size, items }) => (
+          <li class:list={['work', size]}>
+            <div class="work-head"><div class="work-icon"><Icon name={icon} /></div><h3 class="work-title">{industry}</h3></div>
+            <ul class="work-items">
+              {items.map((item) => <li><Icon name="check" />{item}</li>)}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
     <p class="section-note">お取引先との守秘義務のため、社名や詳しい内容は控えています。</p>
   </Section>
 
-  <Section title="仕事の向き合い方">
-    <ol class="cards cards-2">
+  <Section title="仕事の向き合い方" band="gray">
+    <ol class="cards">
       {
         stances.map(({ title, body }, i) => (
-          <li>
+          <li class="card">
             <div class="card-no">{String(i + 1).padStart(2, '0')}</div>
             <h3 class="card-title">{title}</h3>
             <p>{body}</p>
@@ -113,15 +116,17 @@ const operator = [
   </Section>
 
   <Section title="大切にしていること">
-    <Rows items={values} />
+    <ul class="values">
+      {values.map(({ title, body }) => <li><div class="value-title">{title}</div><div>{body}</div></li>)}
+    </ul>
   </Section>
 
-  <Section title="ビジョン">
-    <div class="panel vision">
-      <p class="vision-copy">一人ひとりの豊かさを、ともに実現する。</p>
-      <p>社長が、先を見据える時間を持てること。ベテランが、安心して休めること。そうした豊かさの一つひとつを、仕組みで支えます。</p>
-    </div>
-  </Section>
+  <div class="wrap-white">
+    <Section title="ビジョン" band="navy" class="vision">
+      <p class="vision-copy"><span class="nb">一人ひとりの豊かさを、</span><span class="nb">ともに実現する。</span></p>
+      <p class="vision-body">社長が、先を見据える時間を持てること。ベテランが、安心して休めること。そうした豊かさの一つひとつを、仕組みで支えます。</p>
+    </Section>
+  </div>
 
   <Section title="運営者情報">
     <Rows items={operator} />
