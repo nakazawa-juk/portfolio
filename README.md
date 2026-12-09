@@ -17,8 +17,9 @@
 ├── src/
 │   ├── styles/global.css   スタイル1枚。色・文字・余白は :root の変数
 │   ├── layouts/Layout.astro  共通の外枠（head・ヘッダー・フッター・Web Analytics）
-│   ├── components/         Header / Footer / Cta（相談の入口）/ Section（見出し付きセクション）
-│   │                       / PageHead（下層ページの見出し）/ Rows（一覧）/ Steps（進め方）
+│   ├── components/         Header / Footer / Cta（相談の入口）/ Section（帯1本ぶんのセクション）
+│   │                       / PageHead（下層ページの見出しの帯）/ Rows（表）/ Steps（進め方）
+│   │                       / Icon・IconSprite（線のアイコン）/ Photo（写真の仮置き）/ Skyline（ビルのシルエット）
 │   ├── data/site.ts        複数ページで使う文言（できること・実績など）
 │   └── pages/              / ・/service ・/about ・/works ・/contact（+ thanks / error）・/privacy
 │                           ・sitemap.xml.ts（公開6ページの sitemap）
